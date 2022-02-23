@@ -1,3 +1,5 @@
+These are tips developers might find useful for developing and debugging within isle-dc.
+
 Log into Drupal's container (like ssh)
 ```shell
 docker-compose exec drupal bash
