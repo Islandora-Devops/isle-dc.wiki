@@ -1,1 +1,2 @@
-Home
+[Home](/)
+[Tips-&-Tricks](/Tips-&-Tricks)
