@@ -44,3 +44,5 @@ sed --in-place='' 's/DRUPAL_INSTALL_PROFILE=.*$/DRUPAL_INSTALL_PROFILE=standard/
 make -B docker-compose.yml
 make up
 ```
+
+These instructions are missing stuff like security. This is just a set of minimal instructions needed to get "isle-dc" running within a Linode server (or really any fresh install of Ubuntu 20).
