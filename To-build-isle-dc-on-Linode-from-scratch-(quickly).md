@@ -25,10 +25,13 @@ cd /var/www/
 
 git clone https://github.com/Islandora-Devops/isle-dc
 cd isle-dc
+
+echo "Temp to use the PR's content to get LetsEncrypt. Remove the following 2 lines once the PR is merged."
 git fetch origin pull/228/head:acme-update
 git checkout acme-update
-cp sample.env .env
 
+cp sample.env .env
+echo "Change YourUniversitysDomain.edu you your domain"
 sed --in-place='' 's/DOMAIN=.*$/DOMAIN=YourUniversitysDomain.edu/g' .env
 
 echo "To get Letsencrypt to sign SSL certs"
@@ -37,12 +40,14 @@ sed --in-place='' 's/ACME_EMAIL=.*$/ACME_EMAIL=YOUR_EMAIL@unioversity.edu/g' .en
 echo "ACME_SERVER=https://acme-v02.api.letsencrypt.org/directory" >> .env
 echo "TRAEFIK_LOG_LEVEL=ERROR" >> .env
 
-echo "This is a tmp fix"
+echo "This is a tmp fix for a known error."
 sed --in-place='' 's/TAG=.*$/TAG=1.0.0-alpha-15/g' .env
 sed --in-place='' 's/DRUPAL_INSTALL_PROFILE=.*$/DRUPAL_INSTALL_PROFILE=standard/g' .env
 
 make -B docker-compose.yml
 make up
 ```
+Navigate to your URL/Domain.
+
 
 These instructions are missing stuff like security. This is just a set of minimal instructions needed to get "isle-dc" running within a Linode server (or really any fresh install of Ubuntu 20).
