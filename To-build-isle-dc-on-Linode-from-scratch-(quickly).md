@@ -32,10 +32,6 @@ cd /var/www/
 git clone https://github.com/Islandora-Devops/isle-dc
 cd isle-dc
 
-echo "Temp to use the PR's content to get LetsEncrypt. Remove the following 2 lines once the PR is merged."
-git fetch origin pull/228/head:acme-update
-git checkout acme-update
-
 cp sample.env .env
 echo "Change YourUniversitysDomain.edu you your domain"
 sed --in-place='' 's/DOMAIN=.*$/DOMAIN=YourUniversitysDomain.edu/g' .env
