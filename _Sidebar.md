@@ -3,3 +3,4 @@
 * [Awesome List](/Islandora-Devops/isle-dc/wiki/Awesome-Stuff)
 * [For Production](/Islandora-Devops/isle-dc/wiki/For-Production)
   * [Security Tips](/Islandora-Devops/isle-dc/wiki/Security-Tips)
+  * [Script to run on cloud hosting VM or local barebones machine](/Islandora-Devops/isle-dc/wiki/To-build-isle-dc-on-Linode-from-scratch-(quickly))
