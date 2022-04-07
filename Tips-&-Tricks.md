@@ -5,6 +5,14 @@ These are tips developers might find useful for developing and debugging within 
 docker-compose exec drupal bash
 ```
 
+## Pull in changes from `.env` file after it was built
+```shell
+make down
+make -B docker-compose.yml
+make pull
+make up
+```
+
 ## Get Drupal Container's URL
 ```shell
 docker inspect -f "{{range.NetworkSettings.Networks}}{{.IPAddress}}{{end}}" $(docker ps --format "{{.Names}}" | grep drupal)
