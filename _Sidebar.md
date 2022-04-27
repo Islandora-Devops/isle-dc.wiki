@@ -1,6 +1,7 @@
 * [Home](/Islandora-Devops/isle-dc/wiki)
 * [Tips & Tricks](/Islandora-Devops/isle-dc/wiki/Tips-&-Tricks)
 * [Awesome List](/Islandora-Devops/isle-dc/wiki/Awesome-Stuff)
+  * [To build isle-dc on Linode from scratch (quickly)](https://github.com/Islandora-Devops/isle-dc/wiki/To-build-isle-dc-on-Linode-from-scratch-(quickly))
 * [For Production](/Islandora-Devops/isle-dc/wiki/For-Production)
   * [Security Tips](/Islandora-Devops/isle-dc/wiki/Security-Tips)
   * [Script to run on cloud hosting VM or local barebones machine](/Islandora-Devops/isle-dc/wiki/To-build-isle-dc-on-Linode-from-scratch-(quickly))
