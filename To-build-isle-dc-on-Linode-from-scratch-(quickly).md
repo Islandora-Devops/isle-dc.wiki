@@ -55,4 +55,4 @@ make up
 Navigate to your URL/Domain to check that this build script worked as expected.
 
 
-These instructions are missing stuff like security. This is just a set of minimal instructions needed to get "isle-dc" running within a Linode server. This probably could apply to any fresh Ubuntu server built on Godaddy, Rackspace, AWS, etc. 
+These instructions are missing stuff like security. This is just a set of minimal instructions needed to get "isle-dc" running within a Linode server. This probably could apply to any fresh Ubuntu server built on Godaddy, Rackspace, AWS, Amazon's Lightsail, etc.
