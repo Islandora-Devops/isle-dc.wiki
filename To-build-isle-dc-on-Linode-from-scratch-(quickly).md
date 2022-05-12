@@ -41,7 +41,6 @@ cd /var/www/
 
 git clone https://github.com/Islandora-Devops/isle-dc
 cd isle-dc
-git checkout fixing_initial_install_options
 
 # Needed for hosting on a server with a domain.
 echo Domain you wish to use?
