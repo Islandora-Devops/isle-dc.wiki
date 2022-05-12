@@ -42,6 +42,9 @@ cd /var/www/
 git clone https://github.com/Islandora-Devops/isle-dc
 cd isle-dc
 
+# This is for testing a PR and needs to be removed
+git checkout fixing_initial_install_options
+
 # Needed for hosting on a server with a domain.
 echo Domain you wish to use?
 echo ====================================
@@ -54,8 +57,8 @@ echo
 read -p 'Email: ' useremail
 echo
 
+# If you aren't using a domain name you can remove this chunk of code.
 cp sample.env .env
-echo "Change YourUniversitysDomain.edu you your domain"
 sed --in-place='' "s/DOMAIN=.*$/DOMAIN=${userdomain}/g" .env
 
 echo "To get Letsencrypt to sign SSL certs"
@@ -63,11 +66,16 @@ sed --in-place='' 's/USE_ACME=false/USE_ACME=true/g' .env
 sed --in-place='' "s/ACME_EMAIL=.*$/ACME_EMAIL=${useremail}/g" .env
 echo "ACME_SERVER=https://acme-v02.api.letsencrypt.org/directory" >> .env
 echo "TRAEFIK_LOG_LEVEL=ERROR" >> .env
+# End of domain specific commands.
+
 echo "This is a tmp fix for a known error."
 sed --in-place='' 's/TAG=.*$/TAG=1.0.0-alpha-15/g' .env
 sed --in-place='' 's/DRUPAL_INSTALL_PROFILE=.*$/DRUPAL_INSTALL_PROFILE=standard/g' .env
+
+make -B docker-compose.yml
 make up
 ```
+
 ### OR just run this directly from the gist
 ```shell
 bash <(curl -sL https://gist.githubusercontent.com/DonRichards/e65b4e4d76101c30a7a8ab77160ac33f/raw/basic_isle_dc_install_script.sh)
