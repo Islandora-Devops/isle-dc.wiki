@@ -2,3 +2,6 @@ Anything developers should be mindful of in a production environment. [Security 
 
 ## Volumes 💾
 Docker volumes are easily destroyed and can be done mistakenly. Assume this will eventually happen. Map any persistent data to named volumes through "Bind Mounts". Not all containers may have this setup and enabled so check it and make the necessary changes.
+
+## Dockerfile
+Check out [Gotchas in Writing Dockerfile](https://kimh.github.io/blog/en/docker/gotchas-in-writing-dockerfile-en)
