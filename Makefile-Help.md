@@ -37,7 +37,7 @@ foobar: run_before_something_whatnot
 Typically you will replace
 `$(pwd)` with `$(shell pwd)`
 
-## `$$`
+## `$$` is for shell fragments
 shell fragments are one-liners.
 - This can be for executing a command in shell `$$(docker-compose ...)`
 - This can also be calling a environment variable `$${DB_ROOT_USER}`
