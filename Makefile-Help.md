@@ -61,3 +61,10 @@ Without the `##` the `make help` function won't print the description.
 
 ## Leading Hyphen
 “-docker-compose….” mean it is allowed to fail without causing a crash
+
+## Debugging the Makefile
+https://www.oreilly.com/openbook/make3/book/ch12.pdf
+```shell
+# Use the -n to print the line
+make -n up
+```
