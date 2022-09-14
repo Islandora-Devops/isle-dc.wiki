@@ -5,9 +5,11 @@ This is a draft intended for feedback.
 Build it where ever you want. It stores the containers in your local machine's Docker images cache.
 > "Each instruction in your Dockerfile results in a new image layer being created and added to your local image cache. That image then becomes the parent for the image created by the next instruction"
 
-In other words, the buildkit creates several new Docker images on top of the ones it had already downloaded from Dockerhub. These new docker images are cached locally. When Isle-dc spins up it will use the container's image that matches the **repository** specified in the .env file.
+In other words, the buildkit creates several new Docker images on top of the ones it had already downloaded from Dockerhub. These new docker images are cached locally. When Isle-dc spins up, it will use the images matching the repository and tag specified in the `.env` file to create the containers.
 
-The origin repository is likely going to be `demo` or `local`. Demo uses the image from Dockerhub, whereas `local` uses the locally cached docker images.
+The repository is likely going to be set to either `demo` or `local`. 
+- `demo` uses the image from Dockerhub.
+- `local` uses the locally cached docker images. It fetches the Dockerhub image if buildkit hasn't already created a new local version.
 
 
 Buildkit uses Gradle and allows the user to build custom Docker images and cache them locally. Example: `./gradlew build --continuous`. See [isle-buildkit](https://github.com/Islandora-Devops/isle-buildkit) for more information.
