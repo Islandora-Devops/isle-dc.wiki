@@ -9,11 +9,12 @@ In other words, the buildkit creates several new Docker images on top of the one
 
 The origin repository is likely going to be `demo` or `local`. Demo uses the image from Dockerhub, whereas `local` uses the locally cached docker images.
 
-It uses Gradle and allows the user to build once or continuously build as changes are made with `./gradlew build --continuous`. See [isle-buildkit](https://github.com/Islandora-Devops/isle-buildkit) for more information.
 
-If there is no `.env` file, copy the `sample.env` file to `.env` and modify that.
+Buildkit uses Gradle and allows the user to build custom Docker images and cache them locally. Example: `./gradlew build --continuous`. See [isle-buildkit](https://github.com/Islandora-Devops/isle-buildkit) for more information.
 
 ## .env file
+Some changes are needed to the .env file to get it to look at the local Docker image cache. If there is no `.env` file, copy the `sample.env` file to `.env` and modify that.
+
 Inside of the isle-dc directory is a "[sample.env](https://github.com/Islandora-Devops/isle-dc/blob/development/sample.env)" file. Copy it to a file named ".env" if you haven't already and change these values.
 ```env
 REPOSITORY=local
@@ -24,3 +25,6 @@ Now that the `.env` file, pull in these env changes. Run the `make env` if you a
 ```shell
 make up
 ```
+
+## After updating buildkit
+After updating buildkit you may need to run `make up` again to get the changes to load into the active containers.
