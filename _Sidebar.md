@@ -9,4 +9,4 @@
 * [Awesome List](/Islandora-Devops/isle-dc/wiki/Awesome-Stuff)
   * [To build isle-dc on Linode from scratch (quickly)](/Islandora-Devops/isle-dc/wiki/To-build-isle-dc-on-Linode-from-scratch-(quickly))
   * [Special Proxmox considerations](/Islandora-Devops/isle-dc/wiki/Special-Proxmox-considerations)
-  * [SSH into container](https://github.com/Islandora-Devops/isle-dc/wiki/SSH-into-container
+  * [SSH into container](https://github.com/Islandora-Devops/isle-dc/wiki/SSH-into-container)
