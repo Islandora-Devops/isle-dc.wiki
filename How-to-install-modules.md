@@ -49,8 +49,11 @@ If it’s a github repo, I found that this works best. Edit the composer.json fi
             }
         },
 ```
-After you add the value (make sure it isn’t already in there. Then run the composer require command for that repo.
+After you add the value (make sure it isn’t already in there, then run the composer require command for that repo.
 
-That will then update the compose.json file, then download the repo, then enables it in Drupal.
+That will then update the compose.json file, then download the repo, then "should" enables it in Drupal. If not run `drush en -y MODULE_NAME`. 
 
 Composer has many options for plugin for fetching repositories. Version control systems (vcs) can be really simple if all you need is to point to the repo. - composer docs on this https://getcomposer.org/doc/05-repositories.md
+
+## Don't forget
+Run `make config-export` to export your configs to the config/sync directory. This is virtual to retain your work.
