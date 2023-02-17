@@ -33,3 +33,28 @@ http://172.21.0.17:8983/solr/#/
 ```shell
 docker kill $(docker ps -q) ; docker rm $(docker ps -a -q) ; docker rmi $(docker images -q) ; docker system prune --volumes -a -f ; docker network prune -f ; docker network create gateway
 ```
+
+## Update Solr's Config
+> You are using outdated Solr configuration set. Please follow the instructions described in the [README.md](https://islandora-idc.traefik.me/modules/contrib/search_api_solr/README.md) file for setting up Solr.
+
+You need to capture the current Solr configs and push them into the directory shared by both Drupal and Solr for Solr's configs. When Solr starts, it pulls these configs into RAM. So simply modifying them isn't enough. You will need to restart the Solr server to get them loaded.
+```shell
+# Download the config.zip
+docker-compose exec -T drupal with-contenv bash -lc "drush search-api-solr:get-server-config default_solr_server /var/www/drupal/solrconfig.zip"
+
+# Unzip to to the proper location and use "-o" to allow overwrites
+docker-compose exec -T drupal with-contenv bash -lc "unzip /var/www/drupal/solrconfig.zip -d /opt/solr/server/solr/ISLANDORA/conf/ -o"
+
+# Now restart Solr
+docker-compose restart solr
+
+# Optional
+docker-compose exec -T drupal with-contenv bash -lc "drush cr"
+docker-compose exec -T drupal with-contenv bash -lc "drush search-api:clear"
+docker-compose exec -T drupal with-contenv bash -lc "drush search-api:disable-all"
+docker-compose exec -T drupal with-contenv bash -lc "drush search-api:enable-all"
+docker-compose exec -T drupal with-contenv bash -lc "drush search-api-solr:finalize-index --force"
+docker-compose exec -T drupal with-contenv bash -lc "drush search-api-reindex"
+docker-compose exec -T drupal with-contenv bash -lc "drush search-api-index"
+```
+Afterwards, the error message about the outdated Solr configuration set should be cleared.
