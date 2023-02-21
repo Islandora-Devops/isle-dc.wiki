@@ -50,8 +50,32 @@ If it’s a github repo, I found that this works best. Edit the composer.json fi
         },
 ```
 After you add the value (make sure it isn’t already in there, then run the composer require command for that repo.
+```shell
+composer require citation-style-language/styles-distribution:1.0.0
+# Or
+composer require citation-style-language/styles-distribution:^1
+```
 
-That will then update the compose.json file, then download the repo, then "should" enables it in Drupal. If not run `drush en -y MODULE_NAME`. 
+That will then update the compose.json file, then download the repo, then "should" enables it in Drupal. If not, then run `drush en -y MODULE_NAME`.
+
+Updating can be a pain when referencing a git repo, and it's not completely supported by composer. Here's a couple of methods to get around it.
+
+```shell
+# Include the hash of the commit you want to update to.
+# -- Note: for format for version is: dev- branch_name Hash_character hash_number
+# -- dev- is required for it to use the hash
+composer update jhu/demo_module:dev-master#2633721
+
+# Or
+# Require it as ^1@dev
+# -- Note: for format for version is: version_number @dev
+composer require jhu/demo_module:^1@dev
+composer update --prefer-source jhu/demo_module
+
+# If composer is stuck try
+composer clearcache
+composer upgrade jhu/demo_module
+```
 
 Composer has many options for plugin for fetching repositories. Version control systems (vcs) can be really simple if all you need is to point to the repo. - composer docs on this https://getcomposer.org/doc/05-repositories.md
 
