@@ -1,6 +1,6 @@
 * [Home](/Islandora-Devops/isle-dc/wiki)
 * [Tips & Tricks](/Islandora-Devops/isle-dc/wiki/Tips-&-Tricks)
-* [How to install Modules](https://github.com/Islandora-Devops/isle-dc/wiki/How-to-install-modules) (composer)
+* [How to install Modules(composer)](/Islandora-Devops/isle-dc/wiki/How-to-install-modules-(composer))
 * [For Production](/Islandora-Devops/isle-dc/wiki/For-Production)
   * [Security Tips](/Islandora-Devops/isle-dc/wiki/Security-Tips)
   * [Script to run on cloud hosting VM or local barebones machine](/Islandora-Devops/isle-dc/wiki/To-build-isle-dc-on-Linode-from-scratch-(quickly))
