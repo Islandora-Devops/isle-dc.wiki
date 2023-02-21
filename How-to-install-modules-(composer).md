@@ -60,6 +60,9 @@ After you add the value (make sure it isn’t already in there, then run the com
 composer require citation-style-language/styles-distribution:1.0.0
 # Or
 composer require citation-style-language/styles-distribution:^1
+
+# Or to specify the hash for a vcs require use this
+composer require citation-style-language/styles-distribution:dev-main#123456
 ```
 
 That will then update the compose.json file, then download the repo, then "should" enables it in Drupal. If not, then run `drush en -y MODULE_NAME`.
