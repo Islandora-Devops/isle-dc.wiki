@@ -34,7 +34,7 @@ If it’s a github repo, I found that this works best. Edit the composer.json fi
 * Source type is git. Because it’s using git to fetch the repo
 * url needs a .git at the end
 * reference is the git branch it should fetch
-```jsoin
+```json
  {
             "type": "package",
             "package": {
@@ -47,6 +47,12 @@ If it’s a github repo, I found that this works best. Edit the composer.json fi
                     "reference": "master"
                 }
             }
+        },
+
+## But to make it to where you can use composer to update it via a composer command, keep it simple (vcs).
+        {
+            "type": "vcs",
+            "url": "git@github.com:citation-style-language/styles-distribution.git"
         },
 ```
 After you add the value (make sure it isn’t already in there, then run the composer require command for that repo.
@@ -71,6 +77,9 @@ composer update jhu/demo_module:dev-master#2633721
 # -- Note: for format for version is: version_number @dev
 composer require jhu/demo_module:^1@dev
 composer update --prefer-source jhu/demo_module
+
+# -- Or using the vcs in the composer.json file yields the best results (example above)
+composer update jhu/demo_module
 
 # If composer is stuck try
 composer clearcache
