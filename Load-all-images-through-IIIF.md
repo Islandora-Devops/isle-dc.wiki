@@ -33,7 +33,8 @@ set classes = [
 {# <img{{ attributes.addClass(classes) }} /> #}
 
 {# For more information go to https://iiif.io/api/image/2.0/#region #}
-{% set url_prefix = 'https://islandora.traefik.me/cantaloupe/iiif/2/' %}
+{% set domain = uri|split('/')[2] %}
+{% set url_prefix = 'https://' ~ domain ~ '/cantaloupe/iiif/2/' %}
 {% set src = uri|split('?')|first|url_encode %}
 {% set srcset = [
   url_prefix ~ src ~ '/full/100,/0/default.webp 100w',
@@ -41,7 +42,7 @@ set classes = [
   url_prefix ~ src ~ '/full/400,/0/default.webp 400w',
   url_prefix ~ src ~ '/full/full/0/default.webp 800w',
 ] %}
-
+                                                                                        
 <picture>
   <img 
     src="{{ url_prefix ~ src ~ '/full/full/0/default.webp' }}"
