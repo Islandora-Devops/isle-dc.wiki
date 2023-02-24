@@ -1,5 +1,6 @@
 * [Home](/Islandora-Devops/isle-dc/wiki)
 * [Tips & Tricks](/Islandora-Devops/isle-dc/wiki/Tips-&-Tricks)
+  * [Load all images through IIIF](/Islandora-Devops/isle-dc/wiki/Load-all-images-through-IIIF)
 * [How to install Modules(composer)](/Islandora-Devops/isle-dc/wiki/How-to-install-modules-(composer))
 * [For Production](/Islandora-Devops/isle-dc/wiki/For-Production)
   * [Security Tips](/Islandora-Devops/isle-dc/wiki/Security-Tips)
