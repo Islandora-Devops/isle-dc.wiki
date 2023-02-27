@@ -43,7 +43,6 @@ set classes = [
   {% set src = uri|replace({'/public/': "/"})|replace({'/styles/medium/': "/"})|replace({' ': "%20"})|split('?')|first|url_encode %}
 {% endif %}
 
-<pre>{{ sizes }}</pre>
 {% set srcset = [
   url_prefix ~ src ~ '/full/100,/0/default.webp 100w',
   url_prefix ~ src ~ '/full/200,/0/default.webp 200w',
