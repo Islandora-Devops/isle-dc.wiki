@@ -35,20 +35,25 @@ set classes = [
 {# For more information go to https://iiif.io/api/image/2.0/#region #}
 
 {% set domain = 'https://' ~ url('<front>')|render|split('/')[2] %}
-
 {% set url_prefix = domain ~ '/cantaloupe/iiif/2/' %}
 
-{% set src = domain|url_encode ~ uri|replace({'public://': "/sites/default/files/"})|replace({' ': "%20"})|split('?')|first|url_encode %}
+{% if uri|split(':')[0] == 'public' %}
+  {% set src = domain|url_encode ~ uri|replace({'/public/': "/"})|replace({'/styles/medium/': "/"})|replace({' ': "%20"})|split('?')|first %}
+{% else %}
+  {% set src = uri|replace({'/public/': "/"})|replace({'/styles/medium/': "/"})|replace({' ': "%20"})|split('?')|first|url_encode %}
+{% endif %}
+
+<pre>{{ sizes }}</pre>
 {% set srcset = [
   url_prefix ~ src ~ '/full/100,/0/default.webp 100w',
   url_prefix ~ src ~ '/full/200,/0/default.webp 200w',
   url_prefix ~ src ~ '/full/400,/0/default.webp 400w',
-  url_prefix ~ src ~ '/full/800,/0/default.webp 800w',k
+  url_prefix ~ src ~ '/full/full/0/default.webp 800w',
 ] %}
 
 <picture>
   <img 
-    src="{{ url_prefix ~ src ~ '/full/800,/0/default.webp' }}"
+    src="{{ url_prefix ~ src ~ '/full/!400,400/0/default.webp' }}"
     srcset="{{ srcset }}"
     sizes="(max-width: 800px) {{ attributes.width }}, calc(100vw-20px)"
     style="{{ attributes.class }}"
@@ -59,7 +64,6 @@ set classes = [
   />
 </picture>
 ```
-You may also need to modify your **image-formatter.html.twig** file by switching `{{ image }}` to `{{ link(image, url) }}`. The image URL includes **image-styling**, a feature built into Drupal's image module. IIIF doesn't seem to process image-style URLs very well. 
 
 * Information on [Optimal Images in HTML](https://www.builder.io/blog/fast-images) 
 * Information on why use [webp](https://developers.google.com/speed/webp) format
