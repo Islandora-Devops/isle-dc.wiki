@@ -1,4 +1,5 @@
 * [Home](/Islandora-Devops/isle-dc/wiki)
+* [How to get Started](/Islandora-Devops/isle-dc/wiki/How-to-get-started)
 * [Tips & Tricks](/Islandora-Devops/isle-dc/wiki/Tips-&-Tricks)
   * [Load all images through IIIF](/Islandora-Devops/isle-dc/wiki/Load-all-images-through-IIIF)
 * [How to install Modules(composer)](/Islandora-Devops/isle-dc/wiki/How-to-install-modules-(composer))
