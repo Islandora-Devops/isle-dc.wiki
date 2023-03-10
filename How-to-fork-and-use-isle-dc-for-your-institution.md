@@ -58,5 +58,7 @@ In this example, the starter_dev function in the Makefile was copied to the cust
 - Run your new make command. For this example `make jhu_up`.
 
 
+Example: [custom.Makefile](https://github.com/jhu-idc/idc-isle-dc/blob/community_version/custom.Makefile) This file is under active development and is specific to JHU's needs. This is for educational use, not something to copy into your `custom.Makefile`. You can if you want to, but it's not intended for that.
+
 ## Add your theme
 ..
