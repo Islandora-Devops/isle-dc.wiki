@@ -1,7 +1,8 @@
 # DRAFT
-
+- - -
 There might be a better approach for this. This is doing logic that is best suited for your THEME_NAME.theme file. This is a work in progress.
-
+- - -
+ 
 Create a new file in your theme that represents the image twig.
 
 Add a new file ../web/themes/contrib/__YOUR_THEME__/templates/field/image.html.twig
