@@ -50,7 +50,7 @@ This is mostly intended for developing with existing codebase directories or to 
 1. Updates the settings.php file
 1. Installs the Islandora Install profile (islandora_install_profile_demo).
 1. Installs the Migrate tools
-1. Hydrate the site. See "[Hydrate](/Islandora-Devops/isle-dc/wiki/MAKE-build-Commands/_edit#hydrate)" below. 
+1. Hydrate the site. See "[Hydrate](https://github.com/Islandora-Devops/isle-dc/wiki/MAKE-build-Commands/_edit#hydrate)" below. 
 1. Creates the directory for the configs to be exporter/imported (/var/www/drupal/config/sync) and sets the permissions.
 1. Creates the Home page from demo-data/homepage.json
 1. Sets a page for browse-collections/ in the same manner.
@@ -75,7 +75,7 @@ This is intended to simplify the process for "getting your feet wet" and/or to s
 make starter
 ```
 
-This is intended to be __ran once__ to build the site and generate a codebase directory. Afterwards, you can either run `make up` to start the containers or make a custom.Makefile to start it. See [How to fork and use isle-dc for your institution](/Islandora-Devops/isle-dc/wiki/How-to-fork-and-use-isle-dc-for-your-institution) for more information on the custom.Makefile. Part of the installation includes an optional starter theme and some starter-kit logic.
+This is intended to be __ran once__ to build the site and generate a codebase directory. Afterwards, you can either run `make up` to start the containers or make a custom.Makefile to start it. See [How to fork and use isle-dc for your institution](https://github.com/Islandora-Devops/isle-dc/wiki/How-to-fork-and-use-isle-dc-for-your-institution) for more information on the custom.Makefile. Part of the installation includes an optional starter theme and some starter-kit logic.
 
 #### Steps
 1. Downloads the defaults certs
@@ -86,7 +86,7 @@ This is intended to be __ran once__ to build the site and generate a codebase di
 1. Sets the file permissions needed for Drupal to run for the codebase directory.
 1. Starts the containers
 1. Updates the settings.php file
-1. Hydrate the site. See "[Hydrate](/Islandora-Devops/isle-dc/wiki/MAKE-build-Commands/_edit#hydrate)" below. 
+1. Hydrate the site. See "[Hydrate](https://github.com/Islandora-Devops/isle-dc/wiki/MAKE-build-Commands/_edit#hydrate)" below. 
 1. Migrate the FITS tags into the site (`drush migrate:import islandora_fits_tags`)
 1. Runs a command that displays a URL to set the admin password in the UI.
 
@@ -107,7 +107,7 @@ This is intended to build using an existing codebase and bind mounts the codebas
 1. Starts the containers
 1. Run `composer install` from within the Drupal container.
 1. Updates the settings.php file
-1. Hydrate the site. See "[Hydrate](/Islandora-Devops/isle-dc/wiki/MAKE-build-Commands/_edit#hydrate)" below. 
+1. Hydrate the site. See "[Hydrate](https://github.com/Islandora-Devops/isle-dc/wiki/MAKE-build-Commands/_edit#hydrate)" below. 
 1. Migrate the FITS tags into the site (`drush migrate:import islandora_fits_tags`)
 1. Runs a command that displays a URL to set the admin password in the UI.
 
