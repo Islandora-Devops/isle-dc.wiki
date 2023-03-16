@@ -50,7 +50,9 @@ make local
 ```shell
 make up
 ```
-
+1. Test if `docker-compose.yml` exists and if not, it runs the `make demo` command.
+1. Updates the settings.php file.
+1. The rechecks "secrets" via the "secrets script". See below.
 
 
 ### starter
@@ -63,7 +65,7 @@ make starter
 make starter_dev 
 ```
 
-## Definitions
+## References
 
 ### Hydrate
 Hydrating a Drupal docker container refers to the process of initializing the container with the necessary data and settings to run a Drupal site. This typically involves:
@@ -77,5 +79,12 @@ Configuring Drupal settings: The container needs to be configured with the neces
 Importing data: If you're migrating an existing Drupal site to a container, you may need to import the existing data into the container.
 
 Hydrating a Drupal docker container is typically done when creating a new container or when updating an existing container with new data or settings. This ensures that the container is properly configured and ready to run a Drupal site.
+
+### Secrets Script
+Several of the microservices need passwords (db passwords, UI login passwords, root passwords, etc.).
+
+1. If not empty, then it checks if any of the passwords specified in the `secrets/live/` directory match any of the defaults found in the `secrets/template/` directory and warns to update before deploying to a production environment.
+1. Or if there are missing passwords or if the `secrets/live/` directory is empty, it will prompt the user as seen in this image. <img width="1122" alt="Screenshot 2023-03-16 at 10 32 34 AM" src="https://user-images.githubusercontent.com/2738244/225650134-718796e5-4e50-4b38-9ace-d8e255a96980.png">
+1. This will run every time you build the site or restart it.
 
 ⛔❌⭐🖐🛑🤫❗❓☝
