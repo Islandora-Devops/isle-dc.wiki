@@ -74,7 +74,7 @@ This is intended to simplify the process for "getting your feet wet" and/or to s
 make starter
 ```
 
-This is intended to be __ran once__ to build the site and generate a codebase directory. Afterwords you can either run `make up` to start the containers or make a custom.Makefile to start it. 
+This is intended to be __ran once__ to build the site and generate a codebase directory. Afterwards, you can either run `make up` to start the containers or make a custom.Makefile to start it. See [How to fork and use isle-dc for your institution](/Islandora-Devops/isle-dc/wiki/How-to-fork-and-use-isle-dc-for-your-institution) for more information on the custom.Makefile. Part of the installation includes an optional starter theme and some starter-kit logic.
 
 #### Steps
 1. Downloads the defaults certs
@@ -94,7 +94,22 @@ This is intended to be __ran once__ to build the site and generate a codebase di
 ```shell
 make starter_dev 
 ```
+
+This is intended to build using an existing codebase and bind mounts the codebase directory.
+
 #### Steps
+1. Downloads the defaults certs
+1. Generates the docker-compose.yml file
+1. Fetches the docker images specified in the docker-compose.yml file using the container image release tag set in the `.env` file
+1. Uses the existing codebase/ directory if it exists otherwise it clones github.com/Islandora-Devops/islandora-starter-site
+1. Sets the file permissions needed for Drupal to run for the codebase directory.
+1. Starts the containers
+1. Run `composer install` from within the Drupal container.
+1. Updates the settings.php file
+1. Hydrate the site. See "[Hydrate](/Islandora-Devops/isle-dc/wiki/MAKE-build-Commands/_edit#hydrate)" below. 
+1. Migrate the FITS tags into the site (`drush migrate:import islandora_fits_tags`)
+1. Runs a command that displays a URL to set the admin password in the UI.
+
 
 ## References
 
@@ -118,4 +133,6 @@ Several of the microservices need passwords (db passwords, UI login passwords, r
 1. Or if there are missing passwords or if the `secrets/live/` directory is empty, it will prompt the user as seen in this image. <img width="1122" alt="Screenshot 2023-03-16 at 10 32 34 AM" src="https://user-images.githubusercontent.com/2738244/225650134-718796e5-4e50-4b38-9ace-d8e255a96980.png">
 1. This will run every time you build the site or restart it.
 
-⛔❌⭐🖐🛑🤫❗❓☝
+
+### Starter Theme
+To Do
