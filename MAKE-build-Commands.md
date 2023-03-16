@@ -1,4 +1,4 @@
-# The important make commands to "build" isle-dc
+# The important "**make**" commands to "build" isle-dc
 ⭐ These breakdowns are subject to change. These are accurate as of March 16, 2023. ⭐
 
 | MAKE commands 	| Description                                                                                	|
