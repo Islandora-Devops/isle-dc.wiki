@@ -19,6 +19,9 @@ make demo
 ```
 ❗ This one is likely to soon change to the equivalent of `starter_dev`. The community is moving away from defaults and install profiles (previous methods of deploying Islandora 2.x).
 
+This is intended to "get your feet wet" with Islandora with a look and feel of the Sandbox Site (http://sandbox.islandora.ca) including the demo content. This is both a learning tool and a tool used to test Islandora core code.
+
+#### Steps
 1. Runs `make local`
 1. Runs `make demo_content`
 1. Runs a command that displays a URL to set the admin password in the UI.
@@ -29,6 +32,9 @@ make demo
 make local
 ```
 
+
+
+#### Steps
 1. Downloads the defaults certs
 1. Generates the docker-compose.yml file
 1. Fetches the docker images specified in the docker-compose.yml file using the container image release tag set in the `.env` file
@@ -50,6 +56,7 @@ make local
 ```shell
 make up
 ```
+#### Steps
 1. Test if `docker-compose.yml` exists and if not, it runs the `make demo` command.
 1. Updates the settings.php file.
 1. The rechecks "secrets" via the "secrets script". See below.
@@ -59,11 +66,26 @@ make up
 ```shell
 make starter
 ```
+This is intended to be __ran once__ to build the site and generate a codebase directory.
+#### Steps
+1. Downloads the defaults certs
+1. Generates the docker-compose.yml file
+1. Fetches the docker images specified in the docker-compose.yml file using the container image release tag set in the `.env` file
+1. Creates the `codebase/` directory if it doesn't exist.
+1. Run a command to create a new Drupal site in the `codebase/` directory. (`composer create-project islandora/islandora-starter-site:dev-main`)
+1. Sets the file permissions needed for Drupal to run for the codebase directory.
+1. Starts the containers
+1. Updates the settings.php file
+1. Hydrate the site. See "[Hydrate](/Islandora-Devops/isle-dc/wiki/MAKE-build-Commands/_edit#hydrate)" below. 
+1. Migrate the FITS tags into the site (`drush migrate:import islandora_fits_tags`)
+1. Runs a command that displays a URL to set the admin password in the UI.
+
 
 ### starter_dev
 ```shell
 make starter_dev 
 ```
+#### Steps
 
 ## References
 
