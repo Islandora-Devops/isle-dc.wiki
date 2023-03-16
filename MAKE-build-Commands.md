@@ -32,6 +32,9 @@ This is intended to "get your feet wet" with Islandora with a look and feel of t
 make local
 ```
 
+This is mostly intended for developing with existing codebase directories or to build one with the install profile and include a bind mount for the files. As it says in the [documentation](https://islandora.github.io/documentation/installation/docker-available-configuration/#environment) there are 2 .env settings ideal for this option.
+- local - For development environments where you need edit the codebase
+- custom - For production environments where your codebase gets baked into a custom container
 
 
 #### Steps
@@ -56,8 +59,12 @@ make local
 ```shell
 make up
 ```
+❗ This one will soon change to the equivalent of `starter_dev`. The community is moving away from defaults and install profiles (previous methods of deploying Islandora 2.x).
+
+This is intended to simplify the process for "getting your feet wet" and/or to standardize the "up" process in the same manner as `docker-composer up` does. As the community switched from one suggested method of building to the next, so does the "up" command. "up" should always point to the community's suggested build process. ❌ Although it currently doesn't.
+
 #### Steps
-1. Test if `docker-compose.yml` exists and if not, it runs the `make demo` command.
+1. If the `docker-compose.yml` exists it starts the containers else it runs the `make demo` command.
 1. Updates the settings.php file.
 1. The rechecks "secrets" via the "secrets script". See below.
 
@@ -66,7 +73,9 @@ make up
 ```shell
 make starter
 ```
-This is intended to be __ran once__ to build the site and generate a codebase directory.
+
+This is intended to be __ran once__ to build the site and generate a codebase directory. Afterwords you can either run `make up` to start the containers or make a custom.Makefile to start it. 
+
 #### Steps
 1. Downloads the defaults certs
 1. Generates the docker-compose.yml file
