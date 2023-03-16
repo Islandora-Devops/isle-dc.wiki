@@ -1,4 +1,5 @@
 # The important make commands to "build" isle-dc
+⭐ These breakdowns are subject to change. These are accurate as of March 16, 2023. ⭐
 
 | MAKE commands 	| Description                                                                                	|
 |---------------	|--------------------------------------------------------------------------------------------	|
@@ -10,6 +11,7 @@
 
 ✍ **Note** Note that some of these simply build upon another command.
 
+---
 
 ### demo
 ```shell
@@ -27,31 +29,29 @@ make demo
 make local
 ```
 
-1. $(MAKE) download-default-certs ENVIRONMENT=local
-1. $(MAKE) -B docker-compose.yml ENVIRONMENT=local
-1. $(MAKE) pull ENVIRONMENT=local
-1. mkdir -p $(CURDIR)/codebase
-1. if [ -z "$$(ls -A $(QUOTED_CURDIR)/codebase)" ]; then \
-1. docker container run --rm -v $(CURDIR)/codebase:/home/root $(REPOSITORY)/nginx:$(TAG) with-contenv bash -lc 'git clone -b main https://github.com/islandora-devops/islandora-sandbox /tmp/codebase; mv /tmp/codebase/* /home/root;'; \
-1. $(MAKE) set-files-owner SRC=$(CURDIR)/codebase ENVIRONMENT=local
-1. docker-compose up -d --remove-orphans
-1. docker-compose exec -T drupal with-contenv bash -lc 'composer install; chown -R nginx:nginx .'
-1. $(MAKE) remove_standard_profile_references_from_config drupal-database update-settings-php ENVIRONMENT=local
-1. docker-compose exec -T drupal with-contenv bash -lc "drush si -y islandora_install_profile_demo --account-pass $(shell cat secrets/live/DRUPAL_DEFAULT_ACCOUNT_PASSWORD)"
-1. $(MAKE) delete-shortcut-entities && docker-compose exec -T drupal with-contenv bash -lc "drush pm:un -y shortcut"
-1. docker-compose exec -T drupal with-contenv bash -lc "drush en -y migrate_tools"
-1. $(MAKE) hydrate ENVIRONMENT=local
-1. -docker-compose exec -T drupal with-contenv bash -lc 'mkdir -p /var/www/drupal/config/sync && chmod -R 775 /var/www/drupal/config/sync'
-1. #docker-compose exec -T drupal with-contenv bash -lc 'chown -R `id -u`:nginx /var/www/drupal'
-1. #docker-compose exec -T drupal with-contenv bash -lc 'drush migrate:rollback islandora_defaults_tags,islandora_tags'
-1. curl -k -u admin:$(shell cat secrets/live/DRUPAL_DEFAULT_ACCOUNT_PASSWORD) -H "Content-Type: application/json" -d "@build/demo-data/homepage.json" https://${DOMAIN}/node?_format=json
-1. curl -k -u admin:$(shell cat secrets/live/DRUPAL_DEFAULT_ACCOUNT_PASSWORD) -H "Content-Type: application/json" -d "@build/demo-data/browse-collections.json" https://${DOMAIN}/node?_format=json
-1. $(MAKE) login
+1. Downloads the defaults certs
+1. Generates the docker-compose.yml file
+1. Fetches the docker images specified in the docker-compose.yml file using the container image release tag set in the `.env` file
+1. Creates the `codebase/` directory if it doesn't exist.
+1. Clones it down from github.com/islandora-devops/islandora-sandbox
+1. Sets the file permissions needed for Drupal to run for the codebase directory.
+1. Starts the containers
+1. Run `composer install` from within the Drupal container.
+1. Updates the settings.php file
+1. Installs the Islandora Install profile (islandora_install_profile_demo).
+1. Installs the Migrate tools
+1. Hydrate the site. See "[Hydrate](/Islandora-Devops/isle-dc/wiki/MAKE-build-Commands/_edit#hydrate)" below. 
+1. Creates the directory for the configs to be exporter/imported (/var/www/drupal/config/sync) and sets the permissions.
+1. Creates the Home page from demo-data/homepage.json
+1. Sets a page for browse-collections/ in the same manner.
+1. Runs a command that displays a URL to set the admin password in the UI.
 
 ### up
 ```shell
 make up
 ```
+
+
 
 ### starter
 ```shell
@@ -63,5 +63,19 @@ make starter
 make starter_dev 
 ```
 
+## Definitions
+
+### Hydrate
+Hydrating a Drupal docker container refers to the process of initializing the container with the necessary data and settings to run a Drupal site. This typically involves:
+
+Setting up the database: The container needs to be configured to connect to a database, either by using an existing database or by creating a new one.
+
+Copying Drupal files: The container needs to have the necessary Drupal files, including the core code and any custom modules, themes, or libraries.
+
+Configuring Drupal settings: The container needs to be configured with the necessary settings to run a Drupal site, including site name, site email, default language, and other site-specific settings.
+
+Importing data: If you're migrating an existing Drupal site to a container, you may need to import the existing data into the container.
+
+Hydrating a Drupal docker container is typically done when creating a new container or when updating an existing container with new data or settings. This ensures that the container is properly configured and ready to run a Drupal site.
 
 ⛔❌⭐🖐🛑🤫❗❓☝
