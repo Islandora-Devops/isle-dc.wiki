@@ -67,7 +67,7 @@ This is intended to simplify the process for "getting your feet wet" and/or to s
 #### Steps
 1. If the `docker-compose.yml` exists it starts the containers else it runs the `make demo` command.
 1. Updates the settings.php file.
-1. The rechecks "secrets" via the "secrets script". See below.
+1. The rechecks "secrets" via the "secrets script". See [below](https://github.com/Islandora-Devops/isle-dc/wiki/MAKE-build-Commands#secrets-script).
 
 
 ### starter
