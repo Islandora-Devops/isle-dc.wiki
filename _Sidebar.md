@@ -10,6 +10,7 @@
 * [Makefile Help](/Islandora-Devops/isle-dc/wiki/Makefile-Help)
 * [How to use with Buildkit](/Islandora-Devops/isle-dc/wiki/How-to-run-with-buildkit)
 * [Troubleshooting](/Islandora-Devops/isle-dc/wiki/Troubleshooting)
+  * [Fixing DNS Resolution Issues in Docker Containers with a Custom `resolv.conf`](https://github.com/Islandora-Devops/isle-dc/wiki/Fixing-DNS-Resolution-Issues-in-Docker-Containers-with-a-Custom-%60resolv.conf%60)
 * [Awesome List](/Islandora-Devops/isle-dc/wiki/Awesome-Stuff)
   * [To build isle-dc on Linode from scratch (quickly)](/Islandora-Devops/isle-dc/wiki/To-build-isle-dc-on-Linode-from-scratch-(quickly))
   * [Special Proxmox considerations](/Islandora-Devops/isle-dc/wiki/Special-Proxmox-considerations)
